@@ -50,8 +50,8 @@
       
       <div class="space-y-3 flex-1">
         <button onclick="pindah('home')" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">HOME</button>
-        <button onclick="pindah('materi')" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">MATERI</button>
-        <button onclick="pindah('kuis')" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">KUIS</button>
+        <button onclick="window.location.href='materi.html'" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">MATERI</button>
+        <button onclick="window.location.href='kuis.html'" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">KUIS</button>
         <button onclick="pindah('profile')" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">PROFILE</button>
       </div>
 
@@ -98,23 +98,6 @@
         </div>
       </div>
 
-      <div id="view-materi" class="page-item hidden">
-        <div id="listMateri" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-          <div class="h-48 bg-slate-200 dark:bg-zinc-800 rounded-[30px] animate-pulse"></div>
-          <div class="h-48 bg-slate-200 dark:bg-zinc-800 rounded-[30px] animate-pulse"></div>
-        </div>
-      </div>
-
-      <div id="view-kuis" class="page-item hidden">
-        <div class="bg-white dark:bg-zinc-900 border-4 border-hitam-asli dark:border-white p-8 rounded-[40px]">
-          <h3 class="text-2xl font-black mb-6">KUIS INTERAKTIF</h3>
-          <p class="font-bold mb-4">Jawab pertanyaan berikut untuk mendapatkan XP!</p>
-          <div id="kuisContainer">
-            <!-- Kuis akan diisi oleh JavaScript -->
-          </div>
-        </div>
-      </div>
-
       <div id="view-profile" class="page-item hidden">
         <div class="bg-white dark:bg-zinc-900 border-4 border-hitam-asli dark:border-white p-8 rounded-[40px] text-center">
           <div class="mb-6">
@@ -140,6 +123,6 @@
       </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
