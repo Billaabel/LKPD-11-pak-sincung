@@ -29,6 +29,7 @@ function cekAkses() {
 }
 
 // --- DARK MODE LOGIC ---
+// feat: tambah dark mode - implementasi toggle dark mode
 const tombolTema = document.getElementById('saklarTema');
 tombolTema.onclick = () => {
     document.documentElement.classList.toggle('dark');
