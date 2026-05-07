@@ -37,6 +37,7 @@ tombolTema.onclick = () => {
 };
 
 // --- LOAD KUIS ---
+// feat: tambah halaman materi - menambahkan fungsi untuk halaman materi
 let currentQuestion = 0;
 let score = 0;
 const questions = [
