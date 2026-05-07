@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tugas 11 pak sincung</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'putih': '#ffff',
+            'abu-skolah': '#gray-20',
+            'hitam-asli': '#0a0a0a',
+            'ijo-stabilo': '#D9B99B', // diganti coklat pastel
+            'kuning-skolah': '#ffd700',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white dark:bg-hitam-asli text-slate-900 dark:text-slate-100 transition-all duration-300 font-sans">
+
+  <div id="loginGate" class="fixed inset-0 z-[100] bg-abu-skolah dark:bg-hitam-asli flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-zinc-900 border-4 border-hitam-asli dark:border-white p-8 rounded-[40px] w-full max-w-sm shadow-[10px_10px_0px_0px_#000]">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl font-black italic uppercase tracking-tighter">Login</h1>
+        <p class="text-xs font-bold opacity-50 mt-1"></p>
+      </div>
+      <div class="space-y-4">
+        <input type="text" id="userMasuk" placeholder="Username / NISN" class="w-full p-4 rounded-2xl bg-[#ffff] dark:bg-zinc-800 border-2 border-hitam-asli dark:border-white font-bold outline-none focus:bg-[#F7ECE1] transition">
+        <input type="password" id="passMasuk" placeholder="Password" class="w-full p-4 rounded-2xl bg-[#ffff] dark:bg-zinc-800 border-2 border-hitam-asli dark:border-white font-bold outline-none focus:bg-[#F7ECE1] transition">
+        <button onclick="cekAkses()" class="w-full py-4 bg-hitam-asli text-white dark:bg-white dark:text-hitam-asli font-black rounded-2xl hover:translate-x-1 hover:-translate-y-1 transition-all">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appBody" class="hidden flex flex-col lg:flex-row min-h-screen">
+    
+    <nav class="w-full lg:w-72 p-6 bg-white dark:bg-hitam-asli border-r-4 border-hitam-asli dark:border-white flex flex-col gap-10">
+      <div class="text-2xl font-black italic tracking-widest text-center py-4 border-4 border-hitam-asli dark:border-white rounded-2xl bg-[#E1C9B3] dark:bg-slate-700 text-black dark:text-white">
+        BELAJAR BERSAMA MEMBANGUN MASA DEPAN
+      </div>
+      
+      <div class="space-y-3 flex-1">
+        <button onclick="pindah('home')" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">HOME</button>
+        <button onclick="pindah('materi')" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">MATERI</button>
+        <button onclick="pindah('kuis')" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">KUIS</button>
+        <button onclick="pindah('profile')" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#E3CFB7] dark:hover:bg-slate-600 transition-all">PROFILE</button>
+      </div>
+
+      <div class="space-y-3">
+        <button onclick="keluar()" class="w-full p-4 rounded-2xl font-black text-left border-2 border-transparent hover:border-hitam-asli dark:hover:border-white hover:bg-[#C8A383] dark:hover:bg-slate-600 transition-all">🚪 KELUAR</button>
+      </div>
+
+      <button id="saklarTema" class="p-4 bg-black dark:bg-white rounded-2xl font-black border-2 border-hitam-asli text-white dark:text-black">
+        🌙 MODE GELAP
+      </button>
+    </nav>
+
+    <main class="flex-1 p-6 lg:p-10">
+      
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
+        <div class="text-center md:text-left">
+          <h2 class="text-4xl font-black uppercase italic">HELLO, <span id="namaUser" class="text-brown-200 dark:text-slate-100">Nabilla</span>!</h2>
+          <p class="font-bold opacity-60">Udah siap belum buat nambah ilmu hari ini?</p>
+           <P class="font-bold opacity-60">Semangat yaa!! jadi jangan lupa belajar terus!</P>
+        </div>
+
+        <div class="bg-white dark:bg-zinc-900 border-4 border-hitam-asli dark:border-white p-5 rounded-3xl w-full md:w-72">
+          <div class="flex justify-between text-xs font-black mb-2 italic">
+            <span>LEVEL PROGRES</span>
+            <span><span id="teksXP">0</span>/100 XP</span>
+          </div>
+          <div class="h-4 w-full bg-slate-100 dark:bg-zinc-800 rounded-full border-2 border-hitam-asli dark:border-white overflow-hidden">
+            <div id="barVisual" class="h-full bg-[#B9937A] dark:bg-[#8C6650] transition-all duration-1000" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-home" class="page-item">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-[#E1C9B3] border-4 border-hitam-asli dark:border-white p-8 rounded-[40px] dark:bg-zinc-900 dark:text-slate-100">
+            <h3 class="text-2xl font-black mb-3 dark:text-slate-100">Nelson Mandela</h3>
+            <p class="font-bold leading-tight dark:text-slate-100">“Pendidikan adalah senjata paling ampuh yang bisa kamu gunakan untuk mengubah dunia.”</p>
+          </div>
+      
+          <div class="bg-[#E1C9B3] border-4 border-hitam-asli dark:border-white p-8 rounded-[40px] dark:bg-zinc-900 dark:text-slate-100">
+            <h3 class="text-2xl font-black mb-3 dark:text-slate-100">Dr. Seuss</h3>
+            <p class="font-bold leading-tight dark:text-slate-100">“The more that you read, the more things you will know. The more that you learn, the more places you’ll go.”</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-materi" class="page-item hidden">
+        <div id="listMateri" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div class="h-48 bg-slate-200 dark:bg-zinc-800 rounded-[30px] animate-pulse"></div>
+          <div class="h-48 bg-slate-200 dark:bg-zinc-800 rounded-[30px] animate-pulse"></div>
+        </div>
+      </div>
+
+      <div id="view-kuis" class="page-item hidden">
+        <div class="bg-white dark:bg-zinc-900 border-4 border-hitam-asli dark:border-white p-8 rounded-[40px]">
+          <h3 class="text-2xl font-black mb-6">KUIS INTERAKTIF</h3>
+          <p class="font-bold mb-4">Jawab pertanyaan berikut untuk mendapatkan XP!</p>
+          <div id="kuisContainer">
+            <!-- Kuis akan diisi oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <div id="view-profile" class="page-item hidden">
+        <div class="bg-white dark:bg-zinc-900 border-4 border-hitam-asli dark:border-white p-8 rounded-[40px] text-center">
+          <div class="mb-6">
+            <img src="image.png" alt="Avatar" class="w-32 h-32 rounded-full mx-auto border-4 border-hitam-asli dark:border-white">
+          </div>
+          <h3 class="text-2xl font-black mb-6">PROFIL SISWA</h3>
+          <div class="space-y-4 text-left max-w-md mx-auto">
+            <div class="flex justify-between">
+              <strong>Username:</strong> <span id="profileUsername"></span>
+            </div>
+            <div class="flex justify-between">
+              <strong>Password:</strong> <span id="profilePassword"></span>
+            </div>
+            <div class="flex justify-between">
+              <strong>Waktu Login:</strong> <span id="profileWaktu"></span>
+            </div>
+            <div class="flex justify-between">
+              <strong>Level XP:</strong> <span id="profileXP"></span>
+            </div>
+          </div>
+          <p class="mt-6 font-bold opacity-60">Semangat belajar, <span id="profileNama"></span>! 🚀</p>
+        </div>
+      </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
